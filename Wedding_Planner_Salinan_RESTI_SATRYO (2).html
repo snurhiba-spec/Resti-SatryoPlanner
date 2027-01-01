@@ -1,0 +1,1658 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <title>Wedding Planner 2027 — Perencana Pernikahan Interaktif</title>
+  <script>try { if (localStorage.getItem('wp2027_dark') === '1') document.documentElement.classList.add('dark'); } catch (e) {}</script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            blush: '#FDF2F4',
+            rose: '#D96B8A',
+            'rose-soft': '#FCE7EE',
+            lavender: '#7C6EE6',
+            'lavender-soft': '#EFEAFE',
+            peach: '#F28C63',
+            'peach-soft': '#FFF0E8',
+            mint: '#2F9E7B',
+            'mint-soft': '#E6F7F1',
+            sky: '#3B82F6',
+            'sky-soft': '#EAF2FF',
+            ink: '#1F2430',
+            muted: '#647084',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background:
+        radial-gradient(circle at 8% 8%, rgba(252, 231, 238, 0.85), transparent 36%),
+        radial-gradient(circle at 92% 12%, rgba(239, 234, 254, 0.85), transparent 38%),
+        radial-gradient(circle at 50% 95%, rgba(230, 247, 241, 0.8), transparent 42%),
+        #F8F9FC;
+      color: #1F2430;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+    .bento-card {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 12px 32px -16px rgba(31, 36, 48, 0.12), 0 0 0 1px rgba(124, 110, 230, 0.08);
+    }
+    .tab-active {
+      background: linear-gradient(135deg, #D96B8A 0%, #7C6EE6 100%);
+      color: #FFFFFF;
+      box-shadow: 0 10px 22px -10px rgba(124, 110, 230, 0.55);
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  
+    html.dark { color-scheme: dark; }
+    html.dark body { background: #141620; color: #E8EAF2; }
+    html.dark header, html.dark .bento-card { background: rgba(31,34,48,.95) !important; border-color: #343849 !important; }
+    html.dark [class*="bg-white"]:not(input[type=checkbox]), html.dark [class*="bg-slate-"] { background-color: #262A3A !important; }
+    html.dark input, html.dark select, html.dark textarea { background-color: #262A3A !important; color: #E8EAF2 !important; border-color: #3D4256 !important; }
+    html.dark .text-ink { color: #E8EAF2 !important; }
+    html.dark .text-muted { color: #A8B0C3 !important; }
+    html.dark [class*="border-slate-"], html.dark [class*="divide-slate-"] > * { border-color: #343849 !important; }
+    html.dark [class*="-soft"] { background-color: #2D3042 !important; }
+    html.dark [class*="hover:bg-"]:hover { filter: brightness(1.3); }
+  
+    body .st-done.st-done, body tr.st-done.st-done > td { background-color: rgba(34,197,94,.24) !important; }
+    body tr.st-wait.st-wait > td { background-color: rgba(249,115,22,.24) !important; }
+  
+    #intro { position:fixed; inset:0; z-index:100; display:grid; place-items:center; cursor:pointer; animation:gone 0s 3.8s forwards; }
+    #intro i { position:absolute; top:0; bottom:0; width:50.5%; background:linear-gradient(160deg,#5B2A55,#2B2150); animation:openL .9s 2.8s cubic-bezier(.76,0,.24,1) forwards; }
+    #intro i:first-child { left:0; } #intro i:nth-child(2) { right:0; animation-name:openR; }
+    #intro div { position:relative; text-align:center; color:#FDF2F4; animation:fade .4s 2.6s forwards; }
+    #intro svg { width:170px; margin:0 auto; overflow:visible; }
+    #intro circle { fill:none; stroke:#F4C77B; stroke-width:5; stroke-dasharray:252; stroke-dashoffset:252; animation:draw 1.2s ease forwards; }
+    #intro circle + circle { animation-delay:.3s; }
+    #intro h2 { font-size:2.4rem; font-weight:800; margin-top:1rem; opacity:0; animation:rise .8s 1.1s forwards; }
+    #intro p { letter-spacing:.08em; opacity:0; animation:rise .8s 1.5s forwards; }
+    #intro b { position:absolute; bottom:-10vh; font-size:1.4rem; color:#F6A5BD; animation:float 2.6s ease-in forwards; }
+    @keyframes draw { to { stroke-dashoffset:0; } }
+    @keyframes rise { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:none; } }
+    @keyframes float { to { transform:translateY(-120vh) rotate(200deg); opacity:0; } }
+    @keyframes fade { to { opacity:0; transform:scale(1.1); } }
+    @keyframes openL { to { transform:translateX(-100%); } }
+    @keyframes openR { to { transform:translateX(100%); } }
+    @keyframes gone { to { visibility:hidden; } }
+    @media (prefers-reduced-motion: reduce) { #intro { display:none; } }
+  
+    #heroSummary > * { min-width:0; }
+    .hero-num { font-size:clamp(.95rem,4.2vw,1.5rem); line-height:1.3; overflow-wrap:anywhere; }
+    html { touch-action:pan-x pan-y; -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+    input:not([type=checkbox]):not([type=file]), textarea { font-size:16px !important; }
+    td select { width:auto; font-size:12px; }
+    #tab-administrasi .grid > * { min-width:0; }
+    input[id^="prep"] { -webkit-appearance:none; appearance:none; display:block; width:100%; min-width:0; height:46px; text-align:left; }
+    input[id^="prep"]::-webkit-date-and-time-value { text-align:left; }
+    .nama-bold { font-weight:800 !important; }
+  </style>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-database-compat.js"></script>
+</head>
+<body class="min-h-screen antialiased selection:bg-champagne/30">
+  <div id="intro" onclick="this.remove()" aria-hidden="true">
+    <i></i><i></i><b style="left:8%;animation-delay:0.2s" aria-hidden="true">♥</b><b style="left:22%;animation-delay:0.9s" aria-hidden="true">♥</b><b style="left:37%;animation-delay:0.4s" aria-hidden="true">♥</b><b style="left:63%;animation-delay:1.1s" aria-hidden="true">♥</b><b style="left:78%;animation-delay:0.3s" aria-hidden="true">♥</b><b style="left:91%;animation-delay:0.8s" aria-hidden="true">♥</b>
+    <div>
+      <svg viewBox="0 0 150 90"><circle cx="55" cy="45" r="40"/><circle cx="95" cy="45" r="40"/></svg>
+      <h2>Resti &amp; Satryo</h2>
+      <p>Menuju hari bahagia 2027</p>
+    </div>
+  </div>
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-xl bg-ink px-4 py-3 text-sm font-medium text-white shadow-xl transition-all duration-300"></div>
+
+  <!-- Top Header -->
+  <header class="sticky top-0 z-30 border-b border-white/80 bg-white/80 backdrop-blur-xl">
+    <div class="relative mx-auto max-w-7xl px-4 py-4 sm:px-6">
+      <button onclick="toggleSettings(true)" class="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full bg-lavender-soft text-lg sm:right-6" aria-label="Pengaturan" title="Pengaturan">⚙️</button>
+      <div class="flex items-center gap-3 pr-12">
+        <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-rose-soft via-lavender-soft to-peach-soft text-2xl shadow-sm ring-1 ring-rose/20">
+          💐
+        </div>
+        <div>
+          <p class="nama-bold text-base text-lavender">💍 Resti &amp; Satryo</p>
+          <h1 class="text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">Wedding Planner 2027</h1>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5 Main Tabs -->
+    <nav class="mx-auto flex max-w-7xl gap-2 overflow-x-auto px-4 pb-3 no-scrollbar sm:px-6" aria-label="Tabs">
+      <button data-tab="administrasi" onclick="switchTab('administrasi')" class="tab-btn shrink-0 rounded-2xl px-4 py-2.5 text-sm font-bold transition">📋 1. Administrasi</button>
+      <button data-tab="mahar" onclick="switchTab('mahar')" class="tab-btn shrink-0 rounded-2xl px-4 py-2.5 text-sm font-bold transition">💎 2. Mahar</button>
+      <button data-tab="seserahan" onclick="switchTab('seserahan')" class="tab-btn shrink-0 rounded-2xl px-4 py-2.5 text-sm font-bold transition">🧺 3. Daftar Seserahan</button>
+      <button data-tab="vendor" onclick="switchTab('vendor')" class="tab-btn shrink-0 rounded-2xl px-4 py-2.5 text-sm font-bold transition">🤝 4. Vendor & PIC</button>
+      <button data-tab="tamu" onclick="switchTab('tamu')" class="tab-btn shrink-0 rounded-2xl px-4 py-2.5 text-sm font-bold transition">💌 5. Daftar Tamu Undangan</button>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:py-8">
+    <!-- Hero Summary Strip -->
+    <section id="heroSummary" class="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:gap-4"></section>
+
+    <!-- Tab Containers -->
+    <section id="tab-administrasi" class="tab-panel space-y-6"></section>
+    <section id="tab-mahar" class="tab-panel hidden space-y-6"></section>
+    <section id="tab-seserahan" class="tab-panel hidden space-y-6"></section>
+    <section id="tab-vendor" class="tab-panel hidden space-y-6"></section>
+    <section id="tab-tamu" class="tab-panel hidden space-y-6"></section>
+  </main>
+
+  <!-- Universal Modal -->
+  <div id="modalBackdrop" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/45 p-4 backdrop-blur-sm">
+    <div class="bento-card max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-3xl p-6">
+      <div class="mb-4 flex items-center justify-between border-b border-lavender/15 pb-3">
+        <h3 id="modalTitle" class="text-xl font-extrabold text-ink"></h3>
+        <button onclick="closeModal()" class="rounded-xl p-1.5 text-muted hover:bg-rose-soft hover:text-rose">✕</button>
+      </div>
+      <form id="modalForm" class="space-y-4"></form>
+    </div>
+  </div>
+
+  <div id="settingsBackdrop" class="fixed inset-0 z-40 hidden items-center justify-center bg-black/50 p-4" onclick="if(event.target===this)toggleSettings(false)">
+    <div class="bento-card w-full max-w-sm space-y-3 rounded-3xl p-6" role="dialog" aria-modal="true" aria-label="Pengaturan">
+      <div class="flex items-center justify-between">
+        <h3 class="text-xl font-extrabold text-ink">⚙️ Pengaturan</h3>
+        <button onclick="toggleSettings(false)" class="px-2 text-muted" aria-label="Tutup">✕</button>
+      </div>
+      <label class="flex cursor-pointer items-center justify-between rounded-xl border border-slate-200 px-4 py-3 text-sm font-semibold text-ink">🌙 Mode gelap
+        <input id="darkToggle" type="checkbox" class="h-5 w-5 accent-lavender" onchange="setDark(this.checked)" />
+      </label>
+      <button onclick="copyText(location.href, 'Link pasangan disalin')" class="w-full rounded-xl bg-mint-soft px-4 py-3 text-left text-sm font-semibold text-mint">🔗 Salin link pasangan</button>
+      <button onclick="forcePush()" class="w-full rounded-xl bg-peach-soft px-4 py-3 text-left text-sm font-semibold text-peach">⬆️ Kirim data perangkat ini</button>
+      <p id="syncStatus" class="text-xs text-muted">Menghubungkan…</p>
+      <button onclick="exportJSON()" class="w-full rounded-xl bg-lavender-soft px-4 py-3 text-left text-sm font-semibold text-lavender">📤 Export JSON</button>
+      <label class="block cursor-pointer rounded-xl bg-sky-soft px-4 py-3 text-sm font-semibold text-sky">📥 Import JSON
+        <input type="file" accept=".json,application/json" class="hidden" onchange="importJSON(event); toggleSettings(false)" />
+      </label>
+      <button onclick="toggleSettings(false); openResetConfirm()" class="w-full rounded-xl bg-rose-soft px-4 py-3 text-left text-sm font-semibold text-rose">🔄 Reset Contoh</button>
+    </div>
+  </div>
+
+  <!-- Reset Confirmation Modal -->
+  <div id="resetBackdrop" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/45 p-4 backdrop-blur-sm">
+    <div class="bento-card w-full max-w-md rounded-3xl p-6 text-center">
+      <div class="mx-auto mb-2 flex h-12 w-12 items-center justify-center rounded-2xl bg-rose-soft text-2xl">🌸</div>
+      <h3 class="text-xl font-extrabold text-ink">Reset ke Data Contoh?</h3>
+      <p class="mt-2 text-sm text-muted">Semua perubahan data saat ini di browser akan diganti dengan data contoh awal 2027.</p>
+      <div class="mt-5 flex justify-center gap-3">
+        <button onclick="closeResetConfirm()" class="rounded-xl border border-ink/15 bg-white px-4 py-2 text-sm font-semibold text-ink hover:bg-slate-50">Batal</button>
+        <button onclick="confirmResetData()" class="rounded-xl bg-rose px-4 py-2 text-sm font-semibold text-white hover:bg-rose/90">Ya, Reset Data</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'wp_resti_satryo_v1';
+    const DIRTY_KEY = 'wp_rs_belum_terkirim';
+    let activeTab = 'administrasi';
+    let guestSearch = '';
+    let guestFilter = 'ALL';
+    let seserahanClusterFilter = 'ALL';
+
+    const RUMPUN_PRESETS = [
+      { key: 'Skincare', emoji: '🧴', tone: 'mint' },
+      { key: 'Makeup', emoji: '💄', tone: 'rose' },
+      { key: 'Pakaian & Busana', emoji: '👗', tone: 'lavender' },
+      { key: 'Tas & Sepatu', emoji: '👜', tone: 'peach' },
+      { key: 'Perlengkapan Mandi', emoji: '🛁', tone: 'sky' },
+      { key: 'Perlengkapan Ibadah', emoji: '🕌', tone: 'mint' },
+      { key: 'Camilan & Kue', emoji: '🍰', tone: 'peach' }
+    ];
+
+    const SEED_DATA = {
+      administrasi: {
+        persiapan: {
+          tanggalLamaran: '2026-08-15',
+          pertemuanKeluarga: '2026-10-10',
+          tanggalPernikahan: '2027-05-22',
+          tema: 'Pastel Garden, Lavender Mist & Champagne',
+          lokasi: 'Gedung Serbaguna & Masjid Agung Bandung',
+          estimasiTamu: 350,
+          catatan: 'Akad pagi pukul 08.00 WIB, resepsi sesi 1 & 2.'
+        },
+        dokumenCPP: [
+          { id: 'cpp-1', nama: 'Surat Pengantar RT/RW (CPP)', status: 'Selesai', catatan: 'Sudah legalisir' },
+          { id: 'cpp-2', nama: 'Formulir N1, N2, N4 Kelurahan', status: 'Proses', catatan: 'Menunggu tanda tangan lurah' },
+          { id: 'cpp-3', nama: 'Fotokopi KTP & KK CPP', status: 'Selesai', catatan: '3 rangkap' },
+          { id: 'cpp-4', nama: 'Akta Kelahiran & Ijazah Terakhir', status: 'Selesai', catatan: 'Scan + fotokopi' },
+          { id: 'cpp-5', nama: 'Pas Foto 2x3 & 4x6 Latar Biru', status: 'Belum', catatan: '4 lembar masing-masing' },
+          { id: 'cpp-6', nama: 'Sertifikat Imunisasi TT / Surat Sehat', status: 'Belum', catatan: 'Puskesmas kecamatan' }
+        ],
+        dokumenCPW: [
+          { id: 'cpw-1', nama: 'Surat Pengantar RT/RW (CPW)', status: 'Selesai', catatan: 'Sudah legalisir' },
+          { id: 'cpw-2', nama: 'Formulir N1, N2, N4 Kelurahan', status: 'Proses', catatan: 'Cek kesesuaian nama' },
+          { id: 'cpw-3', nama: 'Fotokopi KTP & KK CPW', status: 'Selesai', catatan: '3 rangkap' },
+          { id: 'cpw-4', nama: 'Akta Kelahiran & Ijazah Terakhir', status: 'Selesai', catatan: 'Scan + fotokopi' },
+          { id: 'cpw-5', nama: 'Pas Foto 2x3 & 4x6 Latar Biru', status: 'Belum', catatan: 'Foto studio' },
+          { id: 'cpw-6', nama: 'Aplikasi Elsimil (Pendampingan Catin)', status: 'Proses', catatan: 'Pemeriksaan HB & LILA' }
+        ],
+        lanjutan: [
+          { id: 'lan-1', nama: 'Buku Nikah & Duplikat Akta Nikah', status: 'Belum', catatan: 'Diambil setelah akad di KUA' },
+          { id: 'lan-2', nama: 'Pembuatan KK Baru Pasangan', status: 'Belum', catatan: 'Dukcapil via SKPWNI / online' },
+          { id: 'lan-3', nama: 'Pembaruan KTP-el (Status Kawin)', status: 'Belum', catatan: 'Update setelah KK terbit' },
+          { id: 'lan-4', nama: 'Penyatuan / Pembaruan BPJS Kesehatan', status: 'Belum', catatan: 'Mobile JKN' }
+        ],
+        alurKUA: [
+          { id: 'alur-1', langkah: 'Siapkan berkas awal CPP & CPW + Elsimil', dokumen: 'KTP, KK, Akta, Ijazah, Pas Foto Biru, Bukti Elsimil', selesai: true },
+          { id: 'alur-2', langkah: 'Daftar online SIMKAH / datang ke KUA (min. H-10 kerja)', dokumen: 'N1-N4, Pengantar Kelurahan, Fotokopi Wali Nikah', selesai: false },
+          { id: 'alur-3', langkah: 'Pemeriksaan berkas & bimbingan perkawinan', dokumen: 'Berkas asli untuk verifikasi petugas KUA', selesai: false },
+          { id: 'alur-4', langkah: 'Pelaksanaan Akad Nikah & serah terima Buku Nikah', dokumen: 'Maskawin, Wali Nikah, 2 Saksi, Kartu Identitas', selesai: false }
+        ]
+      },
+      mahar: {
+        items: [
+          { id: 'm-1', jenis: 'Logam Mulia / Emas', deskripsi: 'Antam 10 gram', target: 14500000, terkumpul: 9500000 },
+          { id: 'm-2', jenis: 'Uang Tunai', deskripsi: 'Nominal simbolis 22.052.027', target: 22052027, terkumpul: 12000000 },
+          { id: 'm-3', jenis: 'Alat Sholat', deskripsi: 'Mukena katun bordir + sajadah premium + Al-Quran', target: 1800000, terkumpul: 1800000 }
+        ],
+        timeline: [
+          { id: 't-1', bulan: 'Jan 2027', emasTarget: 2, emasRealisasi: 2, tunaiTarget: 2000000, tunaiRealisasi: 2000000 },
+          { id: 't-2', bulan: 'Feb 2027', emasTarget: 2, emasRealisasi: 1.5, tunaiTarget: 2000000, tunaiRealisasi: 2000000 },
+          { id: 't-3', bulan: 'Mar 2027', emasTarget: 3, emasRealisasi: 1, tunaiTarget: 2500000, tunaiRealisasi: 1500000 },
+          { id: 't-4', bulan: 'Apr 2027', emasTarget: 3, emasRealisasi: 0, tunaiTarget: 2500000, tunaiRealisasi: 0 }
+        ]
+      },
+      seserahan: [
+        { id: 's-1', rumpun: 'Skincare', nama: 'Facial Wash Gentle', varian: '150ml - Hydrating', jumlah: 1, hargaSatuan: 115000, linkShopee: '', status: 'Sudah Dibeli' },
+        { id: 's-2', rumpun: 'Skincare', nama: 'Hydrating Toner', varian: '200ml - Centella', jumlah: 1, hargaSatuan: 165000, linkShopee: '', status: 'Sudah Dibeli' },
+        { id: 's-3', rumpun: 'Skincare', nama: 'Moisturizer Gel Cream', varian: '50g - Barrier', jumlah: 1, hargaSatuan: 185000, linkShopee: '', status: 'Keranjang' },
+        { id: 's-4', rumpun: 'Skincare', nama: 'Sunscreen SPF 50 PA++++', varian: '50ml - No Whitecast', jumlah: 1, hargaSatuan: 135000, linkShopee: '', status: 'Belum' },
+        { id: 's-5', rumpun: 'Skincare', nama: 'Brightening Serum', varian: '30ml - Niacinamide', jumlah: 1, hargaSatuan: 195000, linkShopee: '', status: 'Belum' },
+        { id: 's-6', rumpun: 'Makeup', nama: 'Cushion & Lip Tint Set', varian: 'Ivory 01 & Rose', jumlah: 1, hargaSatuan: 390000, linkShopee: '', status: 'Keranjang' },
+        { id: 's-7', rumpun: 'Tas & Sepatu', nama: 'Heels Pesta Elegan', varian: 'Champagne 5cm - 38', jumlah: 1, hargaSatuan: 620000, linkShopee: 'https://shopee.co.id/search?keyword=heels%20champagne', status: 'Keranjang' },
+        { id: 's-8', rumpun: 'Perlengkapan Ibadah', nama: 'Set Sajadah & Tasbih Kayu', varian: 'Sage Gold', jumlah: 2, hargaSatuan: 275000, linkShopee: '', status: 'Belum' }
+      ],
+      vendor: {
+        vendors: [
+          { id: 'v-1', kategori: 'Dekorasi', nama: 'Atelier Flora Bandung', picNama: 'Kak Nadia', picKontak: '6281234567890', tanggalPelunasan: '2027-04-20', kontrak: 28000000, dp: 10000000, status: 'DP Dibayar', portofolio: 'https://instagram.com' },
+          { id: 'v-2', kategori: 'Dokumentasi', nama: 'Lensa Senja Studio', picNama: 'Raka Pratama', picKontak: '6281987654321', tanggalPelunasan: '2027-05-01', kontrak: 12500000, dp: 12500000, status: 'Lunas', portofolio: 'https://instagram.com' },
+          { id: 'v-3', kategori: 'Katering', nama: 'Dapur Nusantara Catering', picNama: 'Bu Sari', picKontak: '6281122334455', tanggalPelunasan: '2027-05-05', kontrak: 45000000, dp: 15000000, status: 'DP Dibayar', portofolio: '' }
+        ],
+        pics: [
+          { id: 'p-1', peran: 'Ketua Panitia Keluarga', nama: 'H. Bambang Wijaya', wa: '6281222333444', catatan: 'Koordinasi akad & wali nikah' },
+          { id: 'p-2', peran: 'PIC Mahar & Seserahan', nama: 'Tante Ratna', wa: '6281333444555', catatan: 'Penataan baki sebelum acara' }
+        ]
+      },
+      tamu: {
+        linkUndangan: 'https://undangan.nikah2027.example/resti-satryo',
+        templateWA: 'Assalamu’alaikum Wr. Wb. Yth. {nama}, kami mengundang Anda untuk hadir di pernikahan Resti & Satryo. Lihat undangan digital: {link}',
+        items: [
+          { id: 'g-1', nama: 'Keluarga Besar Bpk. Hendra', pihak: 'CPW', hp: '6281290001111', pax: 4, status: 'Terkirim' },
+          { id: 'g-2', nama: 'Rizky & Partner', pihak: 'CPP', hp: '6281390002222', pax: 2, status: 'Belum' },
+          { id: 'g-3', nama: 'Dr. Maya Kusuma', pihak: 'Bersama', hp: '6285690003333', pax: 2, status: 'Hadir' }
+        ]
+      }
+    };
+
+    (function kosongkanContoh(d) {
+      d.administrasi.persiapan = { ...d.administrasi.persiapan, tanggalLamaran: '', pertemuanKeluarga: '', tanggalPernikahan: '', tema: '' };
+      [...d.administrasi.dokumenCPP, ...d.administrasi.dokumenCPW, ...d.administrasi.lanjutan].forEach(x => { x.status = 'Belum'; x.catatan = ''; });
+      d.administrasi.alurKUA.forEach(x => { x.selesai = false; });
+      d.mahar.items = []; d.mahar.timeline = []; d.seserahan = [];
+      d.vendor.vendors = []; d.vendor.pics = []; d.tamu.items = [];
+    })(SEED_DATA);
+    let state = loadState();
+    if ((state.tamu.linkUndangan || '').endsWith('.example/arif-nisa')) state.tamu.linkUndangan = SEED_DATA.tamu.linkUndangan;
+    state.tamu.templateWA = (state.tamu.templateWA || '').replace('di pernikahan kami pada 22 Mei 2027', 'di pernikahan Resti & Satryo pada 22 Mei 2027');
+
+    function saveState(label = 'Tersimpan Otomatis') {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        localStorage.setItem(DIRTY_KEY, '1');
+        pushCloud();
+        const indicator = document.getElementById('saveIndicator');
+        if (indicator) {
+          indicator.innerHTML = `<span class="h-2 w-2 rounded-full bg-mint"></span> ${escapeHTML(label)}`;
+        }
+        renderHeroSummary();
+      } catch (err) {
+        console.error('Gagal menyimpan ke localStorage:', err);
+        showToast('Gagal menyimpan perubahan');
+      }
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY) ;
+        if (!raw) return structuredClone(SEED_DATA);
+        return mergeWithSeed(JSON.parse(raw));
+      } catch (err) {
+        console.error('Gagal memuat localStorage:', err);
+        return structuredClone(SEED_DATA);
+      }
+    }
+
+    function mergeWithSeed(parsed) {
+      const seed = structuredClone(SEED_DATA);
+      const seserahan = Array.isArray(parsed?.seserahan)
+        ? parsed.seserahan.map(item => ({
+            ...item,
+            rumpun: item.rumpun || item.jenis || 'Lainnya'
+          }))
+        : seed.seserahan;
+
+      const vendors = Array.isArray(parsed?.vendor?.vendors)
+        ? parsed.vendor.vendors.map(v => ({
+            ...v,
+            picNama: v.picNama || '',
+            picKontak: v.picKontak || v.kontak || '',
+            tanggalPelunasan: v.tanggalPelunasan || ''
+          }))
+        : seed.vendor.vendors;
+
+      const timeline = Array.isArray(parsed?.mahar?.timeline)
+        ? parsed.mahar.timeline.map(t => ({
+            id: t.id || uid('t'),
+            bulan: t.bulan || '',
+            emasTarget: Number(t.emasTarget ?? 0) || 0,
+            emasRealisasi: Number(t.emasRealisasi ?? 0) || 0,
+            tunaiTarget: Number(t.tunaiTarget ?? t.target ?? 0) || 0,
+            tunaiRealisasi: Number(t.tunaiRealisasi ?? t.realisasi ?? 0) || 0,
+            status: t.status || 'Belum'
+          }))
+        : seed.mahar.timeline;
+
+      return {
+        administrasi: {
+          persiapan: { ...seed.administrasi.persiapan, ...(parsed?.administrasi?.persiapan || {}) },
+          dokumenCPP: Array.isArray(parsed?.administrasi?.dokumenCPP) ? parsed.administrasi.dokumenCPP : seed.administrasi.dokumenCPP,
+          dokumenCPW: Array.isArray(parsed?.administrasi?.dokumenCPW) ? parsed.administrasi.dokumenCPW : seed.administrasi.dokumenCPW,
+          lanjutan: Array.isArray(parsed?.administrasi?.lanjutan) ? parsed.administrasi.lanjutan : seed.administrasi.lanjutan,
+          alurKUA: Array.isArray(parsed?.administrasi?.alurKUA) ? parsed.administrasi.alurKUA : seed.administrasi.alurKUA,
+        },
+        mahar: {
+          items: Array.isArray(parsed?.mahar?.items) ? parsed.mahar.items : seed.mahar.items,
+          timeline,
+        },
+        seserahan,
+        vendor: {
+          vendors,
+          pics: Array.isArray(parsed?.vendor?.pics) ? parsed.vendor.pics : seed.vendor.pics,
+        },
+        tamu: {
+          linkUndangan: parsed?.tamu?.linkUndangan ?? seed.tamu.linkUndangan,
+          templateWA: parsed?.tamu?.templateWA ?? seed.tamu.templateWA,
+          items: Array.isArray(parsed?.tamu?.items) ? parsed.tamu.items : seed.tamu.items,
+        }
+      };
+    }
+    function rowClass(status) {
+      const s = String(status || '').toLowerCase();
+      if (['selesai', 'sudah dibeli', 'lunas', 'hadir', 'tercapai'].includes(s)) return 'st-done';
+      if (['proses', 'keranjang', 'dp dibayar', 'terkirim'].includes(s)) return 'st-wait';
+      return '';
+    }
+    function setTimelineStatus(id, status) {
+      const t = state.mahar.timeline.find(x => x.id === id);
+      if (!t) return;
+      t.status = status;
+      saveState();
+      renderMahar();
+    }
+
+    function getStatusClass(status) {
+      const s = String(status || '').toLowerCase();
+      if (['selesai', 'sudah dibeli', 'lunas', 'hadir', 'tercapai'].includes(s)) {
+        return 'bg-mint-soft text-mint border-mint/40 font-bold';
+      }
+      if (['proses', 'keranjang', 'dp dibayar', 'terkirim'].includes(s)) {
+        return 'bg-peach-soft text-peach border-peach/40 font-bold';
+      }
+      return 'bg-rose-soft text-rose border-rose/30 font-semibold';
+    }
+
+    function formatGram(num) {
+      const val = Number(num) || 0;
+      return `${val.toLocaleString('id-ID', { maximumFractionDigits: 2 })} gr`;
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => t.classList.add('hidden'), 2800);
+    }
+
+    function formatIDR(num) {
+      return 'Rp' + Math.round(Number(num) || 0).toLocaleString('id-ID');
+    }
+
+    function uid(prefix = 'id') {
+      return `${prefix}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
+    }
+
+    function escapeHTML(str = '') {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function normalizePhone(hp = '') {
+      let clean = String(hp).replace(/[^\d]/g, '');
+      if (clean.startsWith('0')) clean = '62' + clean.slice(1);
+      return clean;
+    }
+
+    function getRumpunMeta(rumpun) {
+      const found = RUMPUN_PRESETS.find(r => r.key.toLowerCase() === String(rumpun || '').toLowerCase());
+      if (found) return found;
+      return { key: rumpun || 'Lainnya', emoji: '🎁', tone: 'lavender' };
+    }
+
+    function getShopeeURL(item) {
+      if (item.linkShopee && item.linkShopee.trim()) return item.linkShopee.trim();
+      const q = encodeURIComponent(`${item.rumpun || ''} ${item.nama || ''} ${item.varian || ''}`.trim());
+      return `https://shopee.co.id/search?keyword=${q}`;
+    }
+
+    function buildGuestLink(nama) {
+      let base = (state.tamu.linkUndangan || 'https://example.com').trim();
+      if (!/^https?:\/\//i.test(base)) base = 'https://' + base;
+      try {
+        const url = new URL(base);
+        url.searchParams.set('to', nama || 'Tamu'); // ganti ?to= lama, jangan ditumpuk
+        url.searchParams.delete('admin');
+        return url.toString();
+      } catch (e) {
+        return base;
+      }
+    }
+
+    function buildGuestWA(guest) {
+      const link = buildGuestLink(guest.nama);
+      const tpl = state.tamu.templateWA || 'Halo {nama}, berikut undangan kami: {link}';
+      // *teks* = huruf tebal di WhatsApp
+      const nama = (guest.nama || 'Tamu').trim();
+      return tpl
+        .replace(/\*?(Resti\s*(?:&|dan)\s*Satryo)\*?/g, '*$1*')
+        .replace(/\*?\{nama\}\*?/gi, () => '*' + nama + '*')
+        .replace(/\{link\}/gi, () => link);
+    }
+
+    function copyText(text, label = 'Teks disalin') {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(label);
+      } catch {
+        showToast('Gagal menyalin teks');
+      }
+    }
+
+    function toggleSettings(open) {
+      const el = document.getElementById('settingsBackdrop');
+      el.classList.toggle('hidden', !open);
+      el.classList.toggle('flex', open);
+      document.getElementById('darkToggle').checked = document.documentElement.classList.contains('dark');
+    }
+    function setDark(on) {
+      document.documentElement.classList.toggle('dark', on);
+      try { localStorage.setItem('wp2027_dark', on ? '1' : '0'); } catch (e) {}
+    }
+
+    function exportJSON() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `wedding-planner-2027-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Backup JSON berhasil diunduh');
+    }
+
+    function importJSON(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          state = mergeWithSeed(JSON.parse(reader.result));
+          saveState('Diimpor dari JSON');
+          renderAll();
+          showToast('Data JSON berhasil diimpor');
+        } catch {
+          showToast('File JSON tidak valid');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    function openResetConfirm() {
+      document.getElementById('resetBackdrop').classList.remove('hidden');
+      document.getElementById('resetBackdrop').classList.add('flex');
+    }
+    function closeResetConfirm() {
+      document.getElementById('resetBackdrop').classList.add('hidden');
+      document.getElementById('resetBackdrop').classList.remove('flex');
+    }
+    function confirmResetData() {
+      state = structuredClone(SEED_DATA);
+      saveState('Data Contoh Dimuat');
+      closeResetConfirm();
+      renderAll();
+      showToast('Data direset ke contoh awal 2027');
+    }
+
+    function switchTab(tab) {
+      activeTab = tab;
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const isActive = btn.dataset.tab === tab;
+        btn.classList.toggle('tab-active', isActive);
+        btn.classList.toggle('bg-white/80', !isActive);
+        btn.classList.toggle('text-muted', !isActive);
+      });
+      document.querySelectorAll('.tab-panel').forEach(panel => {
+        panel.classList.toggle('hidden', panel.id !== `tab-${tab}`);
+      });
+    }
+
+    function renderHeroSummary() {
+      const targetMahar = state.mahar.items.reduce((a, b) => a + (Number(b.target) || 0), 0);
+      const terkumpulMahar = state.mahar.items.reduce((a, b) => a + (Number(b.terkumpul) || 0), 0);
+      const pctMahar = targetMahar > 0 ? Math.min(100, Math.round((terkumpulMahar / targetMahar) * 100)) : 0;
+
+      const totalSeserahan = state.seserahan.reduce((a, b) => a + (Number(b.jumlah) || 0) * (Number(b.hargaSatuan) || 0), 0);
+      const totalVendor = state.vendor.vendors.reduce((a, b) => a + (Number(b.kontrak) || 0), 0);
+      const totalPax = state.tamu.items.reduce((a, b) => a + (Number(b.pax) || 0), 0);
+
+      document.getElementById('heroSummary').innerHTML = `
+        <div class="bento-card rounded-3xl p-4 bg-gradient-to-br from-rose-soft/75 to-white">
+          <p class="text-xs font-semibold text-rose">💎 Progres Mahar</p>
+          <p class="hero-num mt-1 font-extrabold text-ink">${pctMahar}%</p>
+          <p class="text-xs text-muted">${formatIDR(terkumpulMahar)} / ${formatIDR(targetMahar)}</p>
+        </div>
+        <div class="bento-card rounded-3xl p-4 bg-gradient-to-br from-peach-soft/80 to-white">
+          <p class="text-xs font-semibold text-peach">🧺 Total Seserahan</p>
+          <p class="hero-num mt-1 font-extrabold text-ink">${formatIDR(totalSeserahan)}</p>
+          <p class="text-xs text-muted">${state.seserahan.length} item per rumpun</p>
+        </div>
+        <div class="bento-card rounded-3xl p-4 bg-gradient-to-br from-lavender-soft/80 to-white">
+          <p class="text-xs font-semibold text-lavender">🤝 Kontrak Vendor</p>
+          <p class="hero-num mt-1 font-extrabold text-ink">${formatIDR(totalVendor)}</p>
+          <p class="text-xs text-muted">${state.vendor.vendors.length} vendor & PIC</p>
+        </div>
+        <div class="bento-card rounded-3xl p-4 bg-gradient-to-br from-mint-soft/80 to-white">
+          <p class="text-xs font-semibold text-mint">💌 Tamu Undangan</p>
+          <p class="hero-num mt-1 font-extrabold text-ink">${state.tamu.items.length} <span class="text-sm font-semibold text-muted">(${totalPax} pax)</span></p>
+          <p class="text-xs text-muted">Akad: ${escapeHTML(state.administrasi.persiapan.tanggalPernikahan || '-')}</p>
+        </div>
+      `;
+    }
+
+    /* ==================== 1. ADMINISTRASI ==================== */
+    function renderAdministrasi() {
+      const p = state.administrasi.persiapan;
+      const renderDocList = (key, title, badgeClass) => {
+        const list = state.administrasi[key];
+        const done = list.filter(i => i.status === 'Selesai').length;
+        return `
+          <div class="bento-card rounded-3xl p-5">
+            <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="rounded-full px-2.5 py-0.5 text-xs font-bold ${badgeClass}">${done}/${list.length} Selesai</span>
+                <h3 class="mt-1 text-xl font-extrabold text-ink">${title}</h3>
+              </div>
+              <button onclick="openDocModal('${key}')" class="rounded-xl bg-gradient-to-r from-rose to-lavender px-3.5 py-2 text-xs font-bold text-white shadow-sm hover:opacity-90">+ Tambah Dokumen</button>
+            </div>
+            <div class="space-y-2.5">
+              ${list.map(d => `
+                <div class="${rowClass(d.status)} flex flex-col gap-2 rounded-2xl border border-slate-200/80 bg-white/90 p-3 sm:flex-row sm:items-center sm:justify-between">
+                  <label class="flex cursor-pointer items-start gap-3">
+                    <input type="checkbox" ${d.status === 'Selesai' ? 'checked' : ''} onchange="toggleDocStatus('${key}', '${d.id}', this.checked)" class="mt-1 h-4 w-4 accent-mint rounded" />
+                    <div>
+                      <p class="text-sm font-semibold ${d.status === 'Selesai' ? 'line-through text-muted' : 'text-ink'}">${escapeHTML(d.nama)}</p>
+                      <p class="text-xs text-muted">${escapeHTML(d.catatan || '-')}</p>
+                    </div>
+                  </label>
+                  <div class="flex items-center gap-1.5 self-end sm:self-center">
+                    <select onchange="setDocStatus('${key}', '${d.id}', this.value)" class="rounded-xl border px-2.5 py-1 text-xs ${getStatusClass(d.status)}">
+                      <option ${d.status === 'Belum' ? 'selected' : ''}>Belum</option>
+                      <option ${d.status === 'Proses' ? 'selected' : ''}>Proses</option>
+                      <option ${d.status === 'Selesai' ? 'selected' : ''}>Selesai</option>
+                    </select>
+                    <button onclick="openDocModal('${key}', '${d.id}')" class="rounded-xl bg-sky-soft px-2.5 py-1 text-xs font-bold text-sky hover:bg-sky hover:text-white">Edit</button>
+                    <button onclick="deleteDoc('${key}', '${d.id}')" class="rounded-xl bg-rose-soft px-2.5 py-1 text-xs font-bold text-rose hover:bg-rose hover:text-white">Hapus</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      };
+
+      document.getElementById('tab-administrasi').innerHTML = `
+        <!-- Awal Persiapan -->
+        <div class="bento-card rounded-3xl p-6">
+          <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-2xl font-extrabold text-ink">📋 Awal Persiapan Pernikahan</h2>
+              <p class="text-xs text-muted">Edit langsung dan simpan perubahan ke browser.</p>
+            </div>
+            <button onclick="savePersiapan()" class="rounded-xl bg-gradient-to-r from-lavender to-sky px-4 py-2 text-xs font-bold text-white shadow-sm hover:opacity-90">Simpan Persiapan</button>
+          </div>
+          <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div>
+              <label class="mb-1 block text-xs font-semibold text-muted">Tanggal Lamaran</label>
+              <input id="prepLamaran" type="date" value="${escapeHTML(p.tanggalLamaran)}" class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-ink" />
+            </div>
+            <div>
+              <label class="mb-1 block text-xs font-semibold text-muted">Pertemuan Keluarga</label>
+              <input id="prepKeluarga" type="date" value="${escapeHTML(p.pertemuanKeluarga)}" class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-ink" />
+            </div>
+            <div>
+              <label class="mb-1 block text-xs font-semibold text-muted">Tanggal Pernikahan</label>
+              <input id="prepNikah" type="date" value="${escapeHTML(p.tanggalPernikahan)}" class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-ink" />
+            </div>
+            <div>
+              <label class="mb-1 block text-xs font-semibold text-muted">Tema Pernikahan</label>
+              <input id="prepTema" type="text" value="${escapeHTML(p.tema)}" class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-ink" />
+            </div>
+            <div>
+              <label class="mb-1 block text-xs font-semibold text-muted">Lokasi Akad & Resepsi</label>
+              <input id="prepLokasi" type="text" value="${escapeHTML(p.lokasi)}" class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-ink" />
+            </div>
+            <div>
+              <label class="mb-1 block text-xs font-semibold text-muted">Estimasi Tamu</label>
+              <input id="prepTamu" type="number" min="0" value="${Number(p.estimasiTamu) || 0}" class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-ink" />
+            </div>
+          </div>
+          <div class="mt-4">
+            <label class="mb-1 block text-xs font-semibold text-muted">Catatan Tambahan</label>
+            <textarea id="prepCatatan" rows="2" class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-ink">${escapeHTML(p.catatan || '')}</textarea>
+          </div>
+        </div>
+
+        <!-- Checklist Dokumen CPP & CPW -->
+        <div class="grid gap-6 lg:grid-cols-2">
+          ${renderDocList('dokumenCPP', 'Dokumen KUA Satryo (CPP)', 'bg-mint-soft text-mint')}
+          ${renderDocList('dokumenCPW', 'Dokumen KUA Resti (CPW)', 'bg-rose-soft text-rose')}
+        </div>
+
+        <!-- Administrasi Lanjutan -->
+        ${renderDocList('lanjutan', 'Administrasi Lanjutan Pasca Akad', 'bg-lavender-soft text-lavender')}
+
+        <!-- Alur Pendaftaran KUA Step-by-Step -->
+        <div class="bento-card rounded-3xl p-6">
+          <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-2xl font-extrabold text-ink">Alur Pendaftaran KUA Step-by-Step</h3>
+              <p class="text-xs text-muted">Beserta dokumen wajib yang harus dibawa pada tiap tahap.</p>
+            </div>
+            <button onclick="openAlurModal()" class="rounded-xl bg-gradient-to-r from-rose to-lavender px-4 py-2 text-xs font-bold text-white shadow-sm hover:opacity-90">+ Tambah Langkah</button>
+          </div>
+          <div class="space-y-3">
+            ${state.administrasi.alurKUA.map((step, idx) => `
+              <div class="${step.selesai ? 'st-done' : ''} flex flex-col gap-3 rounded-2xl border border-slate-200/80 bg-white/90 p-4 sm:flex-row sm:items-center sm:justify-between">
+                <div class="flex items-start gap-3">
+                  <button onclick="toggleAlur('${step.id}')" class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-bold ${step.selesai ? 'bg-mint text-white' : 'bg-lavender-soft text-lavender'}">
+                    ${step.selesai ? '✓' : idx + 1}
+                  </button>
+                  <div>
+                    <p class="text-sm font-semibold ${step.selesai ? 'line-through text-muted' : 'text-ink'}">${escapeHTML(step.langkah)}</p>
+                    <p class="mt-0.5 text-xs text-muted"><strong class="text-ink">Dokumen dibawa:</strong> ${escapeHTML(step.dokumen)}</p>
+                  </div>
+                </div>
+                <div class="flex gap-1.5 self-end sm:self-center">
+                  <button onclick="openAlurModal('${step.id}')" class="rounded-xl bg-sky-soft px-2.5 py-1 text-xs font-bold text-sky hover:bg-sky hover:text-white">Edit</button>
+                  <button onclick="deleteAlur('${step.id}')" class="rounded-xl bg-rose-soft px-2.5 py-1 text-xs font-bold text-rose hover:bg-rose hover:text-white">Hapus</button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function savePersiapan() {
+      state.administrasi.persiapan = {
+        tanggalLamaran: document.getElementById('prepLamaran').value,
+        pertemuanKeluarga: document.getElementById('prepKeluarga').value,
+        tanggalPernikahan: document.getElementById('prepNikah').value,
+        tema: document.getElementById('prepTema').value.trim(),
+        lokasi: document.getElementById('prepLokasi').value.trim(),
+        estimasiTamu: Number(document.getElementById('prepTamu').value) || 0,
+        catatan: document.getElementById('prepCatatan').value.trim()
+      };
+      saveState('Persiapan Tersimpan');
+      showToast('Data awal persiapan disimpan');
+    }
+
+    function toggleDocStatus(key, id, checked) {
+      const item = state.administrasi[key].find(x => x.id === id);
+      if (!item) return;
+      item.status = checked ? 'Selesai' : 'Belum';
+      saveState();
+      renderAdministrasi();
+    }
+
+    function setDocStatus(key, id, status) {
+      const item = state.administrasi[key].find(x => x.id === id);
+      if (!item) return;
+      item.status = status;
+      saveState();
+      renderAdministrasi();
+    }
+
+    function deleteDoc(key, id) {
+      state.administrasi[key] = state.administrasi[key].filter(x => x.id !== id);
+      saveState();
+      renderAdministrasi();
+      showToast('Dokumen dihapus');
+    }
+
+    function openDocModal(key, id = null) {
+      const existing = id ? state.administrasi[key].find(x => x.id === id) : null;
+      openModal(existing ? 'Edit Dokumen' : 'Tambah Dokumen', [
+        { name: 'nama', label: 'Nama Dokumen', type: 'text', value: existing?.nama || '', required: true },
+        { name: 'status', label: 'Status', type: 'select', options: ['Belum', 'Proses', 'Selesai'], value: existing?.status || 'Belum' },
+        { name: 'catatan', label: 'Catatan', type: 'text', value: existing?.catatan || '' }
+      ], (vals) => {
+        if (existing) {
+          Object.assign(existing, vals);
+        } else {
+          state.administrasi[key].push({ id: uid('doc'), ...vals });
+        }
+        saveState();
+        renderAdministrasi();
+        showToast('Dokumen tersimpan');
+      });
+    }
+
+    function toggleAlur(id) {
+      const step = state.administrasi.alurKUA.find(x => x.id === id);
+      if (!step) return;
+      step.selesai = !step.selesai;
+      saveState();
+      renderAdministrasi();
+    }
+
+    function deleteAlur(id) {
+      state.administrasi.alurKUA = state.administrasi.alurKUA.filter(x => x.id !== id);
+      saveState();
+      renderAdministrasi();
+    }
+
+    function openAlurModal(id = null) {
+      const existing = id ? state.administrasi.alurKUA.find(x => x.id === id) : null;
+      openModal(existing ? 'Edit Langkah KUA' : 'Tambah Langkah KUA', [
+        { name: 'langkah', label: 'Uraian Langkah', type: 'text', value: existing?.langkah || '', required: true },
+        { name: 'dokumen', label: 'Dokumen yang Harus Dibawa', type: 'text', value: existing?.dokumen || '', required: true }
+      ], (vals) => {
+        if (existing) {
+          Object.assign(existing, vals);
+        } else {
+          state.administrasi.alurKUA.push({ id: uid('alur'), ...vals, selesai: false });
+        }
+        saveState();
+        renderAdministrasi();
+      });
+    }
+
+    /* ==================== 2. MAHAR ==================== */
+    function renderMahar() {
+      const totalTarget = state.mahar.items.reduce((a, b) => a + (Number(b.target) || 0), 0);
+      const totalTerkumpul = state.mahar.items.reduce((a, b) => a + (Number(b.terkumpul) || 0), 0);
+      const sisaTotal = Math.max(0, totalTarget - totalTerkumpul);
+      const pct = totalTarget > 0 ? Math.min(100, Math.round((totalTerkumpul / totalTarget) * 100)) : 0;
+
+      let akumulasiEmas = 0;
+      let akumulasiTunai = 0;
+      const timelineRows = state.mahar.timeline.map(t => {
+        akumulasiEmas += Number(t.emasRealisasi) || 0;
+        akumulasiTunai += Number(t.tunaiRealisasi) || 0;
+        return `
+          <tr class="${rowClass(t.status)} hover:bg-lavender-soft/20">
+            <td class="py-3 pr-3 font-bold text-ink">${escapeHTML(t.bulan)}</td>
+            <td class="py-3 px-3 text-muted">${formatGram(t.emasTarget)}</td>
+            <td class="py-3 px-3 font-semibold text-mint">${formatGram(t.emasRealisasi)}</td>
+            <td class="py-3 px-3 font-bold text-peach">${formatGram(akumulasiEmas)}</td>
+            <td class="py-3 px-3 text-muted">${formatIDR(t.tunaiTarget)}</td>
+            <td class="py-3 px-3 font-semibold text-mint">${formatIDR(t.tunaiRealisasi)}</td>
+            <td class="py-3 px-3 font-bold text-lavender">${formatIDR(akumulasiTunai)}</td>
+            <td class="py-3 px-3">
+              <select onchange="setTimelineStatus('${t.id}', this.value)" class="rounded-xl border px-2.5 py-1 text-xs ${getStatusClass(t.status)}">
+                ${['Belum', 'Proses', 'Tercapai'].map(o => `<option ${(t.status || 'Belum') === o ? 'selected' : ''}>${o}</option>`).join('')}
+              </select>
+            </td>
+            <td class="py-3 pl-3 text-right whitespace-nowrap">
+              <button onclick="openTimelineModal('${t.id}')" class="rounded-xl bg-sky-soft px-2.5 py-1 text-xs font-bold text-sky hover:bg-sky hover:text-white">Edit</button>
+              <button onclick="deleteTimeline('${t.id}')" class="rounded-xl bg-rose-soft px-2.5 py-1 text-xs font-bold text-rose hover:bg-rose hover:text-white">Hapus</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      document.getElementById('tab-mahar').innerHTML = `
+        <div class="bento-card rounded-3xl p-6">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-2xl font-extrabold text-ink">💎 Target & Progres Mahar</h2>
+              <p class="text-xs text-muted">Pantau berbagai jenis mahar dan progres tabungan hingga hari akad.</p>
+            </div>
+            <button onclick="openMaharModal()" class="rounded-xl bg-gradient-to-r from-rose to-lavender px-4 py-2 text-xs font-bold text-white">+ Tambah Mahar</button>
+          </div>
+          <div class="mt-4 grid gap-3 sm:grid-cols-3">
+            <div class="rounded-2xl bg-rose-soft/60 p-4">
+              <p class="text-xs font-semibold text-rose">Total Target</p>
+              <p class="mt-1 text-xl font-extrabold text-ink">${formatIDR(totalTarget)}</p>
+            </div>
+            <div class="rounded-2xl bg-mint-soft/70 p-4">
+              <p class="text-xs font-semibold text-mint">Dana Terkumpul</p>
+              <p class="mt-1 text-xl font-extrabold text-ink">${formatIDR(totalTerkumpul)}</p>
+            </div>
+            <div class="rounded-2xl bg-lavender-soft/70 p-4">
+              <p class="text-xs font-semibold text-lavender">Sisa Kekurangan</p>
+              <p class="mt-1 text-xl font-extrabold text-ink">${formatIDR(sisaTotal)}</p>
+            </div>
+          </div>
+          <div class="mt-4">
+            <div class="mb-1 flex justify-between text-xs font-bold">
+              <span class="text-muted">Progres Keseluruhan</span>
+              <span class="text-lavender">${pct}%</span>
+            </div>
+            <div class="h-3 w-full overflow-hidden rounded-full bg-slate-100">
+              <div class="h-full rounded-full bg-gradient-to-r from-rose to-lavender transition-all" style="width: ${pct}%"></div>
+            </div>
+          </div>
+
+          <div class="mt-6 overflow-x-auto">
+            <table class="w-full min-w-[700px] text-left text-sm">
+              <thead class="border-b border-slate-200 text-[11px] font-bold uppercase text-muted">
+                <tr>
+                  <th class="py-2.5 pr-3">Jenis Mahar</th>
+                  <th class="py-2.5 px-3">Detail / Spesifikasi</th>
+                  <th class="py-2.5 px-3">Target</th>
+                  <th class="py-2.5 px-3">Terkumpul</th>
+                  <th class="py-2.5 px-3">Sisa</th>
+                  <th class="py-2.5 pl-3 text-right">Aksi</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                ${state.mahar.items.map(m => {
+                  const sisa = Math.max(0, (Number(m.target) || 0) - (Number(m.terkumpul) || 0));
+                  return `
+                    <tr class="hover:bg-rose-soft/20">
+                      <td class="py-3 pr-3 font-bold text-ink">${escapeHTML(m.jenis)}</td>
+                      <td class="py-3 px-3 text-muted">${escapeHTML(m.deskripsi || '-')}</td>
+                      <td class="py-3 px-3 font-medium">${formatIDR(m.target)}</td>
+                      <td class="py-3 px-3 font-semibold text-mint">${formatIDR(m.terkumpul)}</td>
+                      <td class="py-3 px-3 font-bold text-rose">${formatIDR(sisa)}</td>
+                      <td class="py-3 pl-3 text-right whitespace-nowrap">
+                        <button onclick="openMaharModal('${m.id}')" class="rounded-xl bg-sky-soft px-2.5 py-1 text-xs font-bold text-sky hover:bg-sky hover:text-white">Edit</button>
+                        <button onclick="deleteMahar('${m.id}')" class="rounded-xl bg-rose-soft px-2.5 py-1 text-xs font-bold text-rose hover:bg-rose hover:text-white">Hapus</button>
+                      </td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="bento-card rounded-3xl p-6">
+          <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-xl font-extrabold text-ink">📅 Timeline Tabungan Mahar (Emas & Tunai)</h3>
+              <p class="text-xs text-muted">Rencana setoran bulanan dalam gram (gr) emas dan rupiah tunai dengan akumulasi otomatis.</p>
+            </div>
+            <button onclick="openTimelineModal()" class="rounded-xl bg-gradient-to-r from-rose to-lavender px-4 py-2 text-xs font-bold text-white shadow-sm hover:opacity-90">+ Tambah Bulan</button>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full min-w-[820px] text-left text-sm">
+              <thead class="border-b border-slate-200 text-[11px] font-bold uppercase text-muted">
+                <tr>
+                  <th class="py-2.5 pr-3">Bulan</th>
+                  <th class="py-2.5 px-3">Target Emas</th>
+                  <th class="py-2.5 px-3">Realisasi Emas</th>
+                  <th class="py-2.5 px-3">Akumulasi Emas</th>
+                  <th class="py-2.5 px-3">Target Tunai</th>
+                  <th class="py-2.5 px-3">Realisasi Tunai</th>
+                  <th class="py-2.5 px-3">Akumulasi Tunai</th>
+                  <th class="py-2.5 px-3">Status</th>
+                  <th class="py-2.5 pl-3 text-right">Aksi</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">${timelineRows}</tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function deleteMahar(id) {
+      state.mahar.items = state.mahar.items.filter(x => x.id !== id);
+      saveState();
+      renderMahar();
+    }
+
+    function openMaharModal(id = null) {
+      const existing = id ? state.mahar.items.find(x => x.id === id) : null;
+      openModal(existing ? 'Edit Target Mahar' : 'Tambah Target Mahar', [
+        { name: 'jenis', label: 'Jenis Mahar', type: 'text', value: existing?.jenis || '', required: true },
+        { name: 'deskripsi', label: 'Detail / Spesifikasi', type: 'text', value: existing?.deskripsi || '' },
+        { name: 'target', label: 'Target Harga (Rupiah)', type: 'number', value: existing?.target ?? 0, required: true },
+        { name: 'terkumpul', label: 'Dana Terkumpul (Rupiah)', type: 'number', value: existing?.terkumpul ?? 0, required: true }
+      ], (vals) => {
+        const data = {
+          jenis: vals.jenis,
+          deskripsi: vals.deskripsi,
+          target: Math.max(0, Number(vals.target) || 0),
+          terkumpul: Math.max(0, Number(vals.terkumpul) || 0)
+        };
+        if (existing) Object.assign(existing, data);
+        else state.mahar.items.push({ id: uid('m'), ...data });
+        saveState();
+        renderMahar();
+      });
+    }
+
+    function deleteTimeline(id) {
+      state.mahar.timeline = state.mahar.timeline.filter(x => x.id !== id);
+      saveState();
+      renderMahar();
+    }
+
+    function openTimelineModal(id = null) {
+      const existing = id ? state.mahar.timeline.find(x => x.id === id) : null;
+      openModal(existing ? 'Edit Timeline Emas & Tunai' : 'Tambah Bulan Tabungan', [
+        { name: 'bulan', label: 'Bulan / Periode (misal: Mei 2027)', type: 'text', value: existing?.bulan || '', required: true },
+        { name: 'emasTarget', label: 'Target Emas (gram)', type: 'number', step: '0.01', value: existing?.emasTarget ?? 0, required: true },
+        { name: 'emasRealisasi', label: 'Realisasi Emas (gram)', type: 'number', step: '0.01', value: existing?.emasRealisasi ?? 0, required: true },
+        { name: 'tunaiTarget', label: 'Target Tunai (Rupiah)', type: 'number', value: existing?.tunaiTarget ?? 0, required: true },
+        { name: 'tunaiRealisasi', label: 'Realisasi Tunai (Rupiah)', type: 'number', value: existing?.tunaiRealisasi ?? 0, required: true }
+      ], (vals) => {
+        const data = {
+          bulan: vals.bulan,
+          emasTarget: Math.max(0, Number(vals.emasTarget) || 0),
+          emasRealisasi: Math.max(0, Number(vals.emasRealisasi) || 0),
+          tunaiTarget: Math.max(0, Number(vals.tunaiTarget) || 0),
+          tunaiRealisasi: Math.max(0, Number(vals.tunaiRealisasi) || 0)
+        };
+        if (existing) Object.assign(existing, data);
+        else state.mahar.timeline.push({ id: uid('t'), ...data });
+        saveState();
+        renderMahar();
+      });
+    }
+
+    /* ==================== 3. DAFTAR SESERAHAN (PER RUMPUN) ==================== */
+    function renderSeserahan() {
+      const grandTotal = state.seserahan.reduce((a, b) => a + (Number(b.jumlah) || 0) * (Number(b.hargaSatuan) || 0), 0);
+
+      const rumpunSet = new Set([
+        ...RUMPUN_PRESETS.map(r => r.key),
+        ...state.seserahan.map(s => s.rumpun || 'Lainnya')
+      ]);
+      const rumpunList = Array.from(rumpunSet);
+      const visibleRumpun = seserahanClusterFilter === 'ALL'
+        ? rumpunList
+        : rumpunList.filter(r => r === seserahanClusterFilter);
+
+      const toneMap = {
+        mint: 'bg-mint-soft text-mint border-mint/20',
+        rose: 'bg-rose-soft text-rose border-rose/20',
+        lavender: 'bg-lavender-soft text-lavender border-lavender/20',
+        peach: 'bg-peach-soft text-peach border-peach/20',
+        sky: 'bg-sky-soft text-sky border-sky/20',
+      };
+
+      document.getElementById('tab-seserahan').innerHTML = `
+        <div class="bento-card rounded-3xl p-6">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-2xl font-extrabold text-ink">🧺 Daftar Seserahan per Rumpun</h2>
+              <p class="text-xs text-muted">Dikelompokkan per kategori (misal: 🧴 Skincare berisi semua item skincare). Total: <strong class="text-ink">${formatIDR(grandTotal)}</strong></p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="openNewRumpunModal()" class="rounded-xl border border-lavender/30 bg-lavender-soft px-3.5 py-2 text-xs font-bold text-lavender hover:bg-lavender hover:text-white">✨ + Rumpun Baru</button>
+              <button onclick="openSeserahanModal()" class="rounded-xl bg-gradient-to-r from-rose to-lavender px-4 py-2 text-xs font-bold text-white shadow-sm">+ Tambah Item</button>
+            </div>
+          </div>
+
+          <!-- Filter Rumpun -->
+          <div class="mt-4 flex flex-wrap gap-2">
+            <button onclick="seserahanClusterFilter = 'ALL'; renderSeserahan();" class="rounded-full px-3.5 py-1.5 text-xs font-bold transition ${seserahanClusterFilter === 'ALL' ? 'bg-ink text-white' : 'bg-white text-muted ring-1 ring-ink/10'}">
+              Semua Rumpun
+            </button>
+            ${rumpunList.map(r => {
+              const meta = getRumpunMeta(r);
+              const active = seserahanClusterFilter === r;
+              return `
+                <button onclick="seserahanClusterFilter = ${escapeHTML(JSON.stringify(r))}; renderSeserahan();" class="rounded-full px-3.5 py-1.5 text-xs font-bold transition ${active ? 'bg-gradient-to-r from-rose to-lavender text-white' : 'bg-white text-ink ring-1 ring-ink/10 hover:bg-rose-soft/50'}">
+                  ${meta.emoji} ${escapeHTML(r)}
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </div>
+
+        <div class="space-y-5">
+          ${visibleRumpun.map(rumpun => {
+            const meta = getRumpunMeta(rumpun);
+            const items = state.seserahan.filter(s => (s.rumpun || 'Lainnya') === rumpun);
+            const subtotal = items.reduce((a, b) => a + (Number(b.jumlah) || 0) * (Number(b.hargaSatuan) || 0), 0);
+            const badgeClass = toneMap[meta.tone] || toneMap.lavender;
+
+            return `
+              <div class="bento-card rounded-3xl p-5 sm:p-6">
+                <div class="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-ink/5 pb-3">
+                  <div class="flex items-center gap-3">
+                    <span class="flex h-11 w-11 items-center justify-center rounded-2xl border text-2xl ${badgeClass}">${meta.emoji}</span>
+                    <div>
+                      <h3 class="text-lg font-extrabold text-ink">${escapeHTML(rumpun)}</h3>
+                      <p class="text-xs text-muted">${items.length} item • Subtotal: <strong class="text-ink">${formatIDR(subtotal)}</strong></p>
+                    </div>
+                  </div>
+                  <button onclick="openSeserahanModal(null, ${escapeHTML(JSON.stringify(rumpun))})" class="rounded-xl border border-mint/30 bg-mint-soft px-3 py-1.5 text-xs font-bold text-mint hover:bg-mint hover:text-white">
+                    + Tambah ke ${escapeHTML(rumpun)}
+                  </button>
+                </div>
+
+                ${items.length === 0 ? `
+                  <p class="rounded-2xl bg-slate-50 py-5 text-center text-xs text-muted">Belum ada item di rumpun ${escapeHTML(rumpun)}. Klik tombol di atas untuk menambah.</p>
+                ` : `
+                  <div class="overflow-x-auto">
+                    <table class="w-full min-w-[740px] text-left text-sm">
+                      <thead class="text-[11px] font-bold uppercase tracking-wider text-muted">
+                        <tr>
+                          <th class="py-2 pr-3">Nama Item</th>
+                          <th class="py-2 px-3">Varian</th>
+                          <th class="py-2 px-3">Jumlah</th>
+                          <th class="py-2 px-3">Harga</th>
+                          <th class="py-2 px-3">Status</th>
+                          <th class="py-2 pl-3 text-right">Shopee & Aksi</th>
+                        </tr>
+                      </thead>
+                      <tbody class="divide-y divide-slate-100">
+                        ${items.map(s => {
+                          const total = (Number(s.jumlah) || 0) * (Number(s.hargaSatuan) || 0);
+                          return `
+                            <tr class="${rowClass(s.status)} hover:bg-rose-soft/20">
+                              <td class="py-3 pr-3 font-bold text-ink">${escapeHTML(s.nama)}</td>
+                              <td class="py-3 px-3 text-muted">${escapeHTML(s.varian || '-')}</td>
+                              <td class="py-3 px-3 whitespace-nowrap">
+                                <button onclick="adjustSeserahanQty('${s.id}', -1)" class="rounded-lg bg-slate-100 px-2 py-0.5 font-bold hover:bg-slate-200">-</button>
+                                <span class="mx-1.5 font-bold">${Number(s.jumlah) || 0}</span>
+                                <button onclick="adjustSeserahanQty('${s.id}', 1)" class="rounded-lg bg-mint-soft px-2 py-0.5 font-bold text-mint hover:bg-mint hover:text-white">+</button>
+                              </td>
+                              <td class="py-3 px-3">${formatIDR(s.hargaSatuan)}</td>
+                              <td class="py-3 px-3">
+                                <select onchange="setSeserahanStatus('${s.id}', this.value)" class="rounded-xl border px-2.5 py-1 text-xs ${getStatusClass(s.status)}">
+                                  <option ${s.status === 'Belum' ? 'selected' : ''}>Belum</option>
+                                  <option ${s.status === 'Keranjang' ? 'selected' : ''}>Keranjang</option>
+                                  <option ${s.status === 'Sudah Dibeli' ? 'selected' : ''}>Sudah Dibeli</option>
+                                </select>
+                              </td>
+                              <td class="py-3 pl-3 text-right whitespace-nowrap">
+                                <a href="${escapeHTML(getShopeeURL(s))}" target="_blank" rel="noopener noreferrer" class="inline-block rounded-xl bg-[#EE4D2D] px-2.5 py-1 text-xs font-bold text-white hover:opacity-90">🛍️ Shopee</a>
+                                <button onclick="openSeserahanModal('${s.id}')" class="rounded-xl bg-sky-soft px-2.5 py-1 text-xs font-bold text-sky hover:bg-sky hover:text-white">Edit</button>
+                                <button onclick="deleteSeserahan('${s.id}')" class="rounded-xl bg-rose-soft px-2.5 py-1 text-xs font-bold text-rose hover:bg-rose hover:text-white">Hapus</button>
+                              </td>
+                            </tr>
+                          `;
+                        }).join('')}
+                      </tbody>
+                    </table>
+                  </div>
+                `}
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function openNewRumpunModal() {
+      openModal('✨ Tambah Rumpun Seserahan Baru', [
+        { name: 'rumpun', label: 'Nama Rumpun (misal: Parfum, Perhiasan, Buah)', type: 'text', value: '', required: true },
+        { name: 'nama', label: 'Item Pertama (opsional)', type: 'text', value: '' },
+        { name: 'varian', label: 'Varian', type: 'text', value: '' },
+        { name: 'hargaSatuan', label: 'Harga Satuan (Rupiah)', type: 'number', value: 0 }
+      ], (vals) => {
+        const rumpun = vals.rumpun.trim();
+        if (!rumpun) return;
+        if (vals.nama && vals.nama.trim()) {
+          state.seserahan.push({
+            id: uid('s'),
+            rumpun,
+            nama: vals.nama.trim(),
+            varian: vals.varian || '',
+            jumlah: 1,
+            hargaSatuan: Math.max(0, Number(vals.hargaSatuan) || 0),
+            linkShopee: '',
+            status: 'Belum'
+          });
+        }
+        seserahanClusterFilter = rumpun;
+        saveState('Rumpun Baru Ditambahkan');
+        renderSeserahan();
+        showToast(`Rumpun "${rumpun}" siap dipakai`);
+      });
+    }
+
+    function adjustSeserahanQty(id, delta) {
+      const s = state.seserahan.find(x => x.id === id);
+      if (!s) return;
+      s.jumlah = Math.max(0, (Number(s.jumlah) || 0) + delta);
+      saveState();
+      renderSeserahan();
+    }
+    function setSeserahanStatus(id, status) {
+      const s = state.seserahan.find(x => x.id === id);
+      if (!s) return;
+      s.status = status;
+      saveState();
+      renderSeserahan();
+    }
+    function openSeserahanModal(id = null, defaultRumpun = 'Skincare') {
+      const existing = id ? state.seserahan.find(x => x.id === id) : null;
+      const options = Array.from(new Set([
+        ...RUMPUN_PRESETS.map(r => r.key),
+        ...state.seserahan.map(s => s.rumpun || 'Lainnya'),
+        defaultRumpun
+      ]));
+
+      openModal(existing ? 'Edit Item Seserahan' : 'Tambah Item Seserahan', [
+        { name: 'rumpun', label: 'Rumpun / Kategori', type: 'select', options, value: existing?.rumpun || defaultRumpun },
+        { name: 'nama', label: 'Nama Item', type: 'text', value: existing?.nama || '', required: true },
+        { name: 'varian', label: 'Varian / Ukuran / Warna', type: 'text', value: existing?.varian || '' },
+        { name: 'jumlah', label: 'Jumlah', type: 'number', value: existing?.jumlah ?? 1, required: true },
+        { name: 'hargaSatuan', label: 'Harga Satuan (Rupiah)', type: 'number', value: existing?.hargaSatuan ?? 0, required: true },
+        { name: 'linkShopee', label: 'Link Shopee (kosongkan untuk auto-search)', type: 'text', value: existing?.linkShopee || '' },
+        { name: 'status', label: 'Status', type: 'select', options: ['Belum', 'Keranjang', 'Sudah Dibeli'], value: existing?.status || 'Belum' }
+      ], (vals) => {
+        const data = {
+          rumpun: vals.rumpun,
+          nama: vals.nama,
+          varian: vals.varian,
+          jumlah: Math.max(0, Number(vals.jumlah) || 0),
+          hargaSatuan: Math.max(0, Number(vals.hargaSatuan) || 0),
+          linkShopee: vals.linkShopee.trim(),
+          status: vals.status
+        };
+        if (existing) Object.assign(existing, data);
+        else state.seserahan.push({ id: uid('s'), ...data });
+        saveState();
+        renderSeserahan();
+      });
+    }
+
+    /* ==================== 4. VENDOR & PIC ==================== */
+    function renderVendor() {
+      document.getElementById('tab-vendor').innerHTML = `
+        <div class="bento-card rounded-3xl p-6">
+          <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-2xl font-extrabold text-ink">🤝 Daftar Vendor & PIC Khusus</h2>
+              <p class="text-xs text-muted">Setiap baris vendor dilengkapi PIC penanggung jawab, kontak WA, kontrak, DP, sisa bayar, dan status.</p>
+            </div>
+            <button onclick="openVendorModal()" class="rounded-xl bg-gradient-to-r from-lavender to-sky px-4 py-2 text-xs font-bold text-white">+ Tambah Vendor</button>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full min-w-[920px] text-left text-sm">
+              <thead class="border-b border-slate-200 text-[11px] font-bold uppercase text-muted">
+                <tr>
+                  <th class="py-2.5 pr-3">Vendor</th>
+                  <th class="py-2.5 px-3">PIC Vendor</th>
+                  <th class="py-2.5 px-3">Kontrak</th>
+                  <th class="py-2.5 px-3">DP</th>
+                  <th class="py-2.5 px-3">Sisa Bayar</th>
+                  <th class="py-2.5 px-3">Pelunasan</th>
+                  <th class="py-2.5 px-3">Status</th>
+                  <th class="py-2.5 pl-3 text-right">Aksi</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                ${state.vendor.vendors.map(v => {
+                  const sisa = Math.max(0, (Number(v.kontrak) || 0) - (Number(v.dp) || 0));
+                  const wa = normalizePhone(v.picKontak);
+                  return `
+                    <tr class="${rowClass(v.status)} hover:bg-lavender-soft/25">
+                      <td class="py-3 pr-3">
+                        <span class="inline-block rounded-full bg-lavender-soft px-2 py-0.5 text-[10px] font-bold text-lavender">${escapeHTML(v.kategori)}</span>
+                        <p class="mt-0.5 font-bold text-ink">${escapeHTML(v.nama)}</p>
+                        ${v.portofolio ? `<a href="${escapeHTML(v.portofolio)}" target="_blank" class="text-xs font-semibold text-sky underline">Portofolio ↗</a>` : ''}
+                      </td>
+                      <td class="py-3 px-3 whitespace-nowrap">
+                        <p class="font-semibold text-ink">👤 ${escapeHTML(v.picNama || '-')}</p>
+                        ${wa ? `<a href="https://wa.me/${wa}" target="_blank" class="text-xs font-semibold text-mint underline">WA ${escapeHTML(v.picKontak)}</a>` : `<span class="text-xs text-muted">${escapeHTML(v.picKontak || '-')}</span>`}
+                      </td>
+                      <td class="py-3 px-3 font-medium">${formatIDR(v.kontrak)}</td>
+                      <td class="py-3 px-3 font-semibold text-mint">${formatIDR(v.dp)}</td>
+                      <td class="py-3 px-3 font-bold text-rose">${formatIDR(sisa)}</td>
+                      <td class="py-3 px-3 whitespace-nowrap text-xs text-muted">${escapeHTML(v.tanggalPelunasan || '-')}</td>
+                      <td class="py-3 px-3">
+                        <select onchange="setVendorStatus('${v.id}', this.value)" class="rounded-xl border px-2.5 py-1 text-xs ${getStatusClass(v.status)}">
+                          <option ${v.status === 'Belum DP' ? 'selected' : ''}>Belum DP</option>
+                          <option ${v.status === 'DP Dibayar' ? 'selected' : ''}>DP Dibayar</option>
+                          <option ${v.status === 'Lunas' ? 'selected' : ''}>Lunas</option>
+                        </select>
+                      </td>
+                      <td class="py-3 pl-3 text-right whitespace-nowrap">
+                        <button onclick="openVendorModal('${v.id}')" class="rounded-xl bg-sky-soft px-2.5 py-1 text-xs font-bold text-sky hover:bg-sky hover:text-white">Edit</button>
+                        <button onclick="deleteVendor('${v.id}')" class="rounded-xl bg-rose-soft px-2.5 py-1 text-xs font-bold text-rose hover:bg-rose hover:text-white">Hapus</button>
+                      </td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="bento-card rounded-3xl p-6">
+          <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-xl font-extrabold text-ink">👨‍👩‍👧‍👦 PIC Keluarga & Panitia</h3>
+            <button onclick="openPICModal()" class="rounded-xl bg-ink px-4 py-2 text-xs font-bold text-white">+ Tambah PIC</button>
+          </div>
+          <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            ${state.vendor.pics.map(p => {
+              const wa = normalizePhone(p.wa);
+              return `
+                <div class="rounded-2xl border border-lavender/15 bg-gradient-to-br from-white to-peach-soft/40 p-4">
+                  <p class="text-[11px] font-bold uppercase text-peach">${escapeHTML(p.peran)}</p>
+                  <p class="mt-0.5 text-base font-extrabold text-ink">${escapeHTML(p.nama)}</p>
+                  <p class="mt-1 text-xs text-muted">${escapeHTML(p.catatan || '-')}</p>
+                  <div class="mt-3 flex flex-wrap items-center gap-2">
+                    ${wa ? `<a href="https://wa.me/${wa}" target="_blank" class="rounded-xl bg-mint px-3 py-1 text-xs font-bold text-white">💬 Chat WA</a>` : ''}
+                    <button onclick="openPICModal('${p.id}')" class="rounded-xl bg-sky-soft px-2.5 py-1 text-xs font-bold text-sky">Edit</button>
+                    <button onclick="deletePIC('${p.id}')" class="rounded-xl bg-rose-soft px-2.5 py-1 text-xs font-bold text-rose">Hapus</button>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function setVendorStatus(id, status) {
+      const v = state.vendor.vendors.find(x => x.id === id);
+      if (!v) return;
+      v.status = status;
+      saveState();
+      renderVendor();
+    }
+    function openVendorModal(id = null) {
+      const existing = id ? state.vendor.vendors.find(x => x.id === id) : null;
+      openModal(existing ? 'Edit Vendor & PIC' : 'Tambah Vendor & PIC', [
+        { name: 'kategori', label: 'Kategori', type: 'text', value: existing?.kategori || '', required: true },
+        { name: 'nama', label: 'Nama Vendor', type: 'text', value: existing?.nama || '', required: true },
+        { name: 'picNama', label: 'Nama PIC Vendor', type: 'text', value: existing?.picNama || '', required: true },
+        { name: 'picKontak', label: 'Kontak / HP PIC (628xxx)', type: 'text', value: existing?.picKontak || '', required: true },
+        { name: 'kontrak', label: 'Total Kontrak (Rupiah)', type: 'number', value: existing?.kontrak ?? 0, required: true },
+        { name: 'dp', label: 'DP Terbayar (Rupiah)', type: 'number', value: existing?.dp ?? 0, required: true },
+        { name: 'tanggalPelunasan', label: 'Tanggal Pelunasan', type: 'date', value: existing?.tanggalPelunasan || '' },
+        { name: 'status', label: 'Status Pembayaran', type: 'select', options: ['Belum DP', 'DP Dibayar', 'Lunas'], value: existing?.status || 'Belum DP' },
+        { name: 'portofolio', label: 'Link Portofolio', type: 'text', value: existing?.portofolio || '' }
+      ], (vals) => {
+        const data = { ...vals, kontrak: Number(vals.kontrak) || 0, dp: Number(vals.dp) || 0 };
+        if (existing) Object.assign(existing, data);
+        else state.vendor.vendors.push({ id: uid('v'), ...data });
+        saveState();
+        renderVendor();
+      });
+    }
+
+    function deletePIC(id) {
+      state.vendor.pics = state.vendor.pics.filter(x => x.id !== id);
+      saveState();
+      renderVendor();
+    }
+    function openPICModal(id = null) {
+      const existing = id ? state.vendor.pics.find(x => x.id === id) : null;
+      openModal(existing ? 'Edit PIC' : 'Tambah PIC', [
+        { name: 'peran', label: 'Peran / Divisi', type: 'text', value: existing?.peran || '', required: true },
+        { name: 'nama', label: 'Nama PIC', type: 'text', value: existing?.nama || '', required: true },
+        { name: 'wa', label: 'Nomor WA (628xxx)', type: 'text', value: existing?.wa || '' },
+        { name: 'catatan', label: 'Catatan Tugas', type: 'text', value: existing?.catatan || '' }
+      ], (vals) => {
+        if (existing) Object.assign(existing, vals);
+        else state.vendor.pics.push({ id: uid('p'), ...vals });
+        saveState();
+        renderVendor();
+      });
+    }
+
+    /* ==================== 5. DAFTAR TAMU UNDANGAN ==================== */
+    const GROUPS = ['Tamu CPP', 'Tamu CPW', 'Keluarga CPP', 'Keluarga CPW'];
+    function groupOf(g) {
+      if (GROUPS.includes(g.pihak)) return g.pihak;
+      return (/^keluarga/i.test(g.nama || '') ? 'Keluarga ' : 'Tamu ') + (g.pihak === 'CPW' ? 'CPW' : 'CPP');
+    }
+    function removeItem(list, id, after) {
+      const i = list.findIndex(x => x.id === id);
+      if (i < 0) return;
+      const btn = window.event && window.event.target;
+      if (btn && btn.dataset.yakin !== '1') {
+        btn.dataset.yakin = '1';
+        btn.textContent = 'Yakin hapus?';
+        setTimeout(() => { btn.dataset.yakin = ''; btn.textContent = 'Hapus'; }, 3000);
+        return;
+      }
+      list.splice(i, 1);
+      saveState();
+      after();
+    }
+    function deleteSeserahan(id) { removeItem(state.seserahan, id, renderSeserahan); }
+    function deleteVendor(id) { removeItem(state.vendor.vendors, id, renderVendor); }
+    function deleteTamu(id) { removeItem(state.tamu.items, id, renderTamu); }
+    function searchGuest(el) {
+      guestSearch = el.value;
+      const pos = el.selectionStart;
+      renderTamu();
+      const next = document.getElementById('guestSearchInput');
+      next.focus();
+      next.setSelectionRange(pos, pos);
+    }
+
+    function renderTamu() {
+      const filtered = state.tamu.items.filter(g => {
+        const matchText = (g.nama || '').toLowerCase().includes(guestSearch.toLowerCase()) ||
+          (g.hp || '').includes(guestSearch);
+        const matchFilter = guestFilter === 'ALL' || g.status === guestFilter;
+        return matchText && matchFilter;
+      });
+
+      document.getElementById('tab-tamu').innerHTML = `
+        <!-- Pengaturan Undangan Digital & Template WA -->
+        <div class="bento-card rounded-3xl p-6">
+          <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-2xl font-extrabold text-ink">💌 Link Undangan Digital & Template WA</h2>
+            <button onclick="saveTamuConfig()" class="rounded-xl bg-gradient-to-r from-lavender to-sky px-4 py-2 text-xs font-bold text-white shadow-sm hover:opacity-90">Simpan Pengaturan</button>
+          </div>
+          <div class="grid gap-4 md:grid-cols-2">
+            <div>
+              <label class="mb-1 block text-xs font-semibold text-muted">Link Undangan Digital Utama</label>
+              <input id="cfgLinkUndangan" type="url" value="${escapeHTML(state.tamu.linkUndangan)}" class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-ink" />
+            </div>
+            <div>
+              <label class="mb-1 block text-xs font-semibold text-muted">Template Pesan WA (gunakan {nama} & {link})</label>
+              <textarea id="cfgTemplateWA" rows="2" class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-ink">${escapeHTML(state.tamu.templateWA)}</textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tabel Tamu -->
+        <div class="bento-card rounded-3xl p-6">
+          <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <input type="text" placeholder="Cari nama / HP..." value="${escapeHTML(guestSearch)}" id="guestSearchInput" oninput="searchGuest(this)" class="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-ink" />
+              <select onchange="guestFilter = this.value; renderTamu();" class="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-ink">
+                <option value="ALL" ${guestFilter === 'ALL' ? 'selected' : ''}>Semua Status</option>
+                <option value="Belum" ${guestFilter === 'Belum' ? 'selected' : ''}>Belum</option>
+                <option value="Terkirim" ${guestFilter === 'Terkirim' ? 'selected' : ''}>Terkirim</option>
+                <option value="Hadir" ${guestFilter === 'Hadir' ? 'selected' : ''}>Hadir</option>
+              </select>
+            </div>
+            <button onclick="openTamuModal()" class="rounded-xl bg-gradient-to-r from-rose to-lavender px-4 py-2 text-xs font-bold text-white shadow-sm hover:opacity-90">+ Tambah Tamu</button>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full min-w-[820px] text-left text-sm">
+              <thead class="border-b border-slate-200 text-xs font-bold uppercase text-muted">
+                <tr>
+                  <th class="py-2.5 pr-3">Nama & Pihak</th>
+                  <th class="py-2.5 px-3">No. HP</th>
+                  <th class="py-2.5 px-3">Pax</th>
+                  <th class="py-2.5 px-3">Status</th>
+                  <th class="py-2.5 px-3">Pesan WA Otomatis</th>
+                  <th class="py-2.5 pl-3 text-right">Aksi</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                ${GROUPS.map(group => {
+                  const rows = filtered.filter(g => groupOf(g) === group);
+                                    return `<tr><td colspan="6" class="nama-bold bg-lavender-soft py-2 px-3 text-lavender">${group} · ${rows.length} undangan, ${rows.reduce((n, g) => n + (Number(g.pax) || 1), 0)} pax</td></tr>` + rows.map(g => {
+                  const wa = normalizePhone(g.hp);
+                  const msg = buildGuestWA(g);
+                  const waURL = wa ? `https://wa.me/${wa}?text=${encodeURIComponent(msg)}` : '';
+                  return `
+                    <tr class="${rowClass(g.status)} hover:bg-mint-soft/20">
+                      <td class="py-3 pr-3">
+                        <p class="nama-bold text-ink">${escapeHTML(g.nama)}</p>
+                        <p class="text-xs font-semibold text-lavender">${escapeHTML(groupOf(g))}</p>
+                      </td>
+                      <td class="py-3 px-3 whitespace-nowrap text-xs text-muted">${escapeHTML(g.hp || '-')}</td>
+                      <td class="py-3 px-3 whitespace-nowrap">
+                        <button onclick="adjustPax('${g.id}', -1)" class="rounded-lg bg-slate-100 px-2 py-0.5 font-bold hover:bg-slate-200">-</button>
+                        <span class="mx-1 font-bold">${Number(g.pax) || 1}</span>
+                        <button onclick="adjustPax('${g.id}', 1)" class="rounded-lg bg-mint-soft px-2 py-0.5 font-bold text-mint hover:bg-mint hover:text-white">+</button>
+                      </td>
+                      <td class="py-3 px-3">
+                        <select onchange="setTamuStatus('${g.id}', this.value)" class="rounded-xl border px-2.5 py-1 text-xs ${getStatusClass(g.status)}">
+                          <option ${g.status === 'Belum' ? 'selected' : ''}>Belum</option>
+                          <option ${g.status === 'Terkirim' ? 'selected' : ''}>Terkirim</option>
+                          <option ${g.status === 'Hadir' ? 'selected' : ''}>Hadir</option>
+                        </select>
+                      </td>
+                      <td class="py-3 px-3 max-w-xs">
+                        <p class="line-clamp-2 text-xs text-muted">${escapeHTML(msg)}</p>
+                        <p class="mt-1 break-all text-xs text-lavender">${escapeHTML(buildGuestLink(g.nama))}</p>
+                      </td>
+                      <td class="py-3 pl-3 text-right whitespace-nowrap">
+                        ${wa ? `<a href="${waURL}" target="_blank" rel="noopener noreferrer" onclick="setTamuStatus('${g.id}', 'Terkirim')" class="inline-block rounded-xl bg-mint px-3 py-1 text-xs font-bold text-white hover:opacity-90">💬 Kirim WA</a>` : `<button onclick="showToast('Isi nomor HP terlebih dahulu')" class="rounded-xl bg-slate-200 px-3 py-1 text-xs font-bold text-muted">💬 Kirim WA</button>`}
+                        <button onclick="openTamuModal('${g.id}')" class="rounded-xl bg-sky-soft px-2.5 py-1 text-xs font-bold text-sky hover:bg-sky hover:text-white">Edit</button>
+                        <button onclick="deleteTamu('${g.id}')" class="rounded-xl bg-rose-soft px-2.5 py-1 text-xs font-bold text-rose hover:bg-rose hover:text-white">Hapus</button>
+                      </td>
+                    </tr>
+                  `;
+                }).join('') + (rows.length ? '' : `<tr><td colspan="6" class="py-2 px-3 text-xs text-muted">Belum ada tamu</td></tr>`);
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function saveTamuConfig() {
+      state.tamu.linkUndangan = document.getElementById('cfgLinkUndangan').value.trim();
+      state.tamu.templateWA = document.getElementById('cfgTemplateWA').value.trim();
+      saveState('Pengaturan Undangan Tersimpan');
+      renderTamu();
+      showToast('Pengaturan undangan disimpan');
+    }
+    function adjustPax(id, delta) {
+      const g = state.tamu.items.find(x => x.id === id);
+      if (!g) return;
+      g.pax = Math.max(1, (Number(g.pax) || 1) + delta);
+      saveState();
+      renderTamu();
+    }
+    function setTamuStatus(id, status) {
+      const g = state.tamu.items.find(x => x.id === id);
+      if (!g) return;
+      g.status = status;
+      saveState();
+      renderTamu();
+    }
+    function openTamuModal(id = null) {
+      const existing = id ? state.tamu.items.find(x => x.id === id) : null;
+      openModal(existing ? 'Edit Tamu Undangan' : 'Tambah Tamu Undangan', [
+        { name: 'nama', label: 'Nama Tamu / Keluarga', type: 'text', value: existing?.nama || '', required: true },
+        { name: 'pihak', label: 'Pihak', type: 'select', options: GROUPS, value: existing ? groupOf(existing) : 'Tamu CPP' },
+        { name: 'hp', label: 'Nomor HP (628xxx)', type: 'text', value: existing?.hp || '' },
+        { name: 'pax', label: 'Jumlah Pax', type: 'number', value: existing?.pax ?? 2, required: true },
+        { name: 'status', label: 'Status', type: 'select', options: ['Belum', 'Terkirim', 'Hadir'], value: existing?.status || 'Belum' }
+      ], (vals) => {
+        const data = { ...vals, pax: Math.max(1, Number(vals.pax) || 1) };
+        if (existing) Object.assign(existing, data);
+        else state.tamu.items.push({ id: uid('g'), ...data });
+        saveState();
+        renderTamu();
+      });
+    }
+
+    /* ==================== MODAL ENGINE ==================== */
+    let currentModalSubmit = null;
+    function openModal(title, fields, onSubmit) {
+      document.getElementById('modalTitle').textContent = title;
+      const form = document.getElementById('modalForm');
+      form.innerHTML = fields.map(f => {
+        if (f.type === 'select') {
+          return `
+            <div>
+              <label class="mb-1 block text-xs font-semibold text-muted">${escapeHTML(f.label)}</label>
+              <select name="${f.name}" class="w-full rounded-xl border border-champagne/35 bg-ivory px-3 py-2 text-sm">
+                ${f.options.map(opt => `<option value="${escapeHTML(opt)}" ${f.value === opt ? 'selected' : ''}>${escapeHTML(opt)}</option>`).join('')}
+              </select>
+            </div>
+          `;
+        }
+        return `
+          <div>
+            <label class="mb-1 block text-xs font-semibold text-muted">${escapeHTML(f.label)}</label>
+            <input name="${f.name}" type="${f.type}" ${f.step ? `step="${f.step}"` : ''} value="${escapeHTML(String(f.value ?? ''))}" ${f.required ? 'required' : ''} class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-ink" />
+          </div>
+        `;
+      }).join('') + `
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal()" class="rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-ink hover:bg-slate-50">Batal</button>
+          <button type="submit" class="rounded-xl bg-gradient-to-r from-rose to-lavender px-5 py-2 text-sm font-bold text-white shadow-sm hover:opacity-90">Simpan</button>
+        </div>
+      `;
+      currentModalSubmit = (e) => {
+        e.preventDefault();
+        const fd = new FormData(form);
+        const vals = {};
+        fields.forEach(f => { vals[f.name] = fd.get(f.name); });
+        closeModal();
+        onSubmit(vals);
+      };
+      form.onsubmit = currentModalSubmit;
+      document.getElementById('modalBackdrop').classList.remove('hidden');
+      document.getElementById('modalBackdrop').classList.add('flex');
+    }
+
+    function closeModal() {
+      document.getElementById('modalBackdrop').classList.add('hidden');
+      document.getElementById('modalBackdrop').classList.remove('flex');
+    }
+
+    function renderAll() {
+      renderHeroSummary();
+      renderAdministrasi();
+      renderMahar();
+      renderSeserahan();
+      renderVendor();
+      renderTamu();
+      switchTab(activeTab);
+    }
+
+    /* ==================== SINKRONISASI FIREBASE ==================== */
+    let cloudRef = null, cloudReady = false, lastJSON = '', pending = null;
+    function setSync(text) { document.getElementById('syncStatus').textContent = text; }
+    function pushCloud() {
+      if (!cloudReady) return;
+      const json = JSON.stringify(state);
+      if (json === lastJSON) return;
+      lastJSON = json;
+      pending = null;
+      cloudRef.set(json)
+        .then(() => { if (json === lastJSON) localStorage.removeItem(DIRTY_KEY); })
+        .catch(() => { setSync('⚠️ Tersimpan di perangkat ini saja, cek Rules Firebase'); showToast('Gagal sinkron, cek Rules Firebase'); });
+    }
+    function forcePush() {
+      if (!cloudReady) return showToast('Belum tersambung ke database');
+      if (!confirm('Data di perangkat pasangan akan diganti dengan data perangkat ini. Lanjutkan?')) return;
+      pending = null;
+      lastJSON = JSON.stringify(state);
+      cloudRef.set(lastJSON)
+        .then(() => { localStorage.removeItem(DIRTY_KEY); showToast('Data berhasil terkirim'); })
+        .catch(e => showToast('Gagal kirim: ' + e.code));
+    }
+    function isBusy() {
+      const modal = document.getElementById('modalBackdrop');
+      const el = document.activeElement;
+      return !modal.classList.contains('hidden') || (el && el.matches('main input:not([type=checkbox]), main textarea'));
+    }
+    function applyPending() {
+      if (!pending || isBusy()) return;
+      lastJSON = pending;
+      state = mergeWithSeed(JSON.parse(pending));
+      pending = null;
+      try { localStorage.setItem(STORAGE_KEY, lastJSON); } catch (e) {}
+      renderAll();
+    }
+    function startSync() {
+      try {
+        const valid = k => /^[A-Za-z0-9_-]{20,}$/.test(k || '');
+        const url = new URL(location.href);
+        let kode = url.searchParams.get('rs');
+        if (!valid(kode)) kode = localStorage.getItem('wp_rs_kode');
+        if (!valid(kode)) kode = Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, '0')).join('');
+        localStorage.setItem('wp_rs_kode', kode);
+        url.searchParams.delete('kode');
+        url.searchParams.set('rs', kode);
+        history.replaceState(null, '', url);
+        firebase.initializeApp({
+          apiKey: 'AIzaSyBTOVtr-VYkTCQyZhyKAluM48ue9pg0NyM',
+          authDomain: 'weddingplanner-55345.firebaseapp.com',
+          databaseURL: 'https://weddingplanner-55345-default-rtdb.asia-southeast1.firebasedatabase.app',
+          projectId: 'weddingplanner-55345',
+          appId: '1:1063185968326:web:e986a88cbfd7b21171fbc7'
+        });
+        cloudRef = firebase.database().ref('planner/' + kode);
+        cloudRef.on('value', snap => {
+          cloudReady = true;
+          setSync('✅ Sinkron aktif · kode …' + kode.slice(-6) + ' · ' + state.tamu.items.length + ' tamu di perangkat ini');
+          const json = snap.val();
+          if (!json || localStorage.getItem(DIRTY_KEY)) return pushCloud();
+          if (json !== lastJSON) { pending = json; applyPending(); }
+        }, () => setSync('⚠️ Ditolak, cek Rules Firebase'));
+        document.addEventListener('focusout', () => setTimeout(applyPending, 200));
+        setInterval(applyPending, 2000);
+      } catch (e) {
+        console.error(e);
+        setSync('⚠️ Sinkron belum aktif');
+      }
+    }
+
+    ['gesturestart', 'gesturechange', 'dblclick'].forEach(type => document.addEventListener(type, e => e.preventDefault(), { passive: false }));
+    document.addEventListener('touchmove', e => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      startSync();
+      renderAll();
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('sw.js');
+        navigator.serviceWorker.ready.then(async () => {
+          const cache = await caches.open('wp-v1');
+          const files = [location.href, ...[...document.querySelectorAll('script[src], link[rel=stylesheet]')].map(el => el.src || el.href)];
+          await Promise.all(files.map(f => fetch(f, f.startsWith(location.origin) ? {} : { mode: 'no-cors' }).then(r => cache.put(f, r)).catch(() => {})));
+        });
+      }
+    });
+  </script>
+</body>
+</html>
